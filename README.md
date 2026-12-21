@@ -27,4 +27,4 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Notes
 
-Nail photography lives in `public/assets`. Phone and studio location are still placeholders. Opening hours are Monday–Saturday 09:00–18:00; Sunday closed. Booking currently points to [Instagram](https://www.instagram.com/nailsby.mane/).
+Nail photography lives in `public/assets`. Studio: Gurra E Bardhë, Prizren 20000. Phone / WhatsApp: +383 49 577 852. Opening hours are Monday–Saturday 09:00–18:00; Sunday closed. Booking is available via WhatsApp and [Instagram](https://www.instagram.com/nailsby.mane/). Service durations are dummy copy for the draft. English is the default language; Albanian is available as the secondary language from the nav switcher. Below 960px, Services, Journal, and Hours live in the Menu panel.

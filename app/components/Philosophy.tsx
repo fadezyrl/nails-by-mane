@@ -1,34 +1,44 @@
+"use client";
+
+import { localizedAlt } from "../content/copy";
 import { philosophyPhotos } from "../content/site";
+import { useLanguage } from "./LanguageProvider";
 import { PhotoSlot } from "./PhotoSlot";
 
 export function Philosophy() {
+  const { locale, t } = useLanguage();
+
   return (
     <section id="philosophy" className="wrap">
       <div className="phil">
         <PhotoSlot
           src={philosophyPhotos.portrait.src}
-          alt={philosophyPhotos.portrait.alt}
+          alt={localizedAlt(
+            locale,
+            philosophyPhotos.portrait.src,
+            philosophyPhotos.portrait.alt,
+          )}
           sizes="(max-width: 800px) 78vw, 33vw"
           reveal
         />
         <div className="tx rv">
-          <span className="lab">The Mane philosophy</span>
+          <span className="lab">{t.philosophyKicker}</span>
           <h2>
-            An eye for <em>every</em> detail.
+            {t.philosophyTitleBefore}
+            <em>{t.philosophyTitleEm}</em>
+            {t.philosophyTitleAfter}
           </h2>
-          <p>
-            Nails are the smallest canvas and the most personal one. Each set
-            begins with listening, then care, then precision.
-          </p>
-          <p>
-            Attention to detail, a steady hand and room for individual
-            expression: that is the whole idea.
-          </p>
+          <p>{t.philosophyBody1}</p>
+          <p>{t.philosophyBody2}</p>
         </div>
         <PhotoSlot
           className="sm"
           src={philosophyPhotos.detail.src}
-          alt={philosophyPhotos.detail.alt}
+          alt={localizedAlt(
+            locale,
+            philosophyPhotos.detail.src,
+            philosophyPhotos.detail.alt,
+          )}
           sizes="(max-width: 800px) 45vw, 25vw"
           reveal
         />

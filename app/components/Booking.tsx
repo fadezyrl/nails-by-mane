@@ -1,34 +1,50 @@
-import { instagramHandle, instagramUrl } from "../content/site";
+"use client";
+
+import {
+  instagramHandle,
+  instagramUrl,
+  phoneDisplay,
+  phoneHref,
+  studioAddress,
+  studioMapsUrl,
+  whatsappUrl,
+} from "../content/site";
+import { useLanguage } from "./LanguageProvider";
 
 export function Booking() {
+  const { t } = useLanguage();
+
   return (
     <section id="book" className="bk wrap">
-      <span className="lab kicker">Appointments</span>
+      <span className="lab kicker">{t.bookingKicker}</span>
       <h2 className="rv">
-        Your next appointment <em>awaits.</em>
+        {t.bookingTitleBefore}
+        <em>{t.bookingTitleEm}</em>
       </h2>
       <a
         className="cta lab"
-        href={instagramUrl}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
-        Book via Instagram
+        {t.bookingCta}
       </a>
       <div className="grid">
         <div>
-          <span className="lab">Instagram</span>
+          <span className="lab">{t.bookingInstagram}</span>
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
             {instagramHandle}
           </a>
         </div>
         <div>
-          <span className="lab">Phone / WhatsApp</span>
-          To be confirmed
+          <span className="lab">{t.bookingPhone}</span>
+          <a href={phoneHref}>{phoneDisplay}</a>
         </div>
         <div>
-          <span className="lab">Studio</span>
-          Location to be confirmed
+          <span className="lab">{t.bookingStudio}</span>
+          <a href={studioMapsUrl} target="_blank" rel="noopener noreferrer">
+            {studioAddress}
+          </a>
         </div>
       </div>
     </section>

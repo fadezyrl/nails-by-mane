@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { LanguageProvider } from "./components/LanguageProvider";
 import { RevealObserver } from "./components/RevealObserver";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteNav } from "./components/SiteNav";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
@@ -14,7 +15,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const manrope = Manrope({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500"],
   variable: "--font-manrope",
   display: "swap",
@@ -23,7 +24,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "MANE NAILS — Beauty, Down to Every Detail",
   description:
-    "MANE NAILS — thoughtfully crafted nail experiences, where precision meets personal expression.",
+    "MANE NAILS — thoughtfully crafted nail experiences in Gurra E Bardhë, Prizren.",
 };
 
 export const viewport: Viewport = {
@@ -40,10 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${manrope.variable}`}
     >
       <body>
-        <RevealObserver />
-        <SiteNav />
-        {children}
-        <SiteFooter />
+        <LanguageProvider>
+          <RevealObserver />
+          <SiteNav />
+          {children}
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

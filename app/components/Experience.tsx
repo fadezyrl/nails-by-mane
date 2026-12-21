@@ -1,17 +1,23 @@
-import { experienceSteps } from "../content/site";
+"use client";
+
+import { useLanguage } from "./LanguageProvider";
 
 export function Experience() {
+  const { t } = useLanguage();
+
   return (
     <section className="exp wrap">
       <h2 className="rv">
-        A little time, <em>entirely</em> yours.
+        {t.experienceTitleBefore}
+        <em>{t.experienceTitleEm}</em>
+        {t.experienceTitleAfter}
       </h2>
       <div className="col rv">
-        <p>Unhurried, personal and exact.</p>
-        <span className="lab">The experience</span>
+        <p>{t.experienceLead}</p>
+        <span className="lab">{t.experienceKicker}</span>
       </div>
       <ol className="rv">
-        {experienceSteps.map((step) => (
+        {t.experienceSteps.map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>
